@@ -36,29 +36,135 @@ GPT-2 only succeeds on `obj` — the one relation where the dependent follows th
 
 ```
 .
-├── config/
-│   ├── base.json                  # shared settings (data path, alpha, bins)
-│   ├── bert.json                  # BERT-specific settings
-│   └── gpt2.json                  # GPT-2-specific settings
-│
-├── data/
-│   └── ud-ewt/                    # UD English Web Treebank (not included, see below)
-│
-├── experiments/
-│   └── run.py                     # main entry point
-│
-├── src/
-│   ├── alignment/
-│   │   ├── dependency_alignment.py    # AlignedDependency dataclass
-│   │   └── tokenizer_alignment.py     # subword → word mean pooling
-│   ├── metrics/
-│   │   └── dependency_metrics.py      # DAS computation per arc
-│   └── analysis/
-│       └── statistical_tests.py       # Wilcoxon, permutation test, Cohen's d
-│
-├── results/                        # output CSVs and JSONs (generated)
+├── __pycache__
+│   └── cli.cpython-314.pyc
+├── analysis.py
+├── cli.py
+├── data
+│   ├── en_ewt-ud-dev.conllu
+│   ├── en_ewt-ud-test.conllu
+│   ├── en_ewt-ud-train.conllu
+│   └── metadata.json
+├── experiments
+│   ├── __pycache__
+│   │   └── run.cpython-314.pyc
+│   ├── config
+│   │   ├── base.json
+│   │   ├── bert.json
+│   │   └── gpt2.json
+│   ├── run.py
+│   └── seeds.json
+├── generate_plots.py
+├── outputs
+│   ├── cache
+│   ├── plots
+│   │   ├── bert_base_uncased_best_heads.png
+│   │   ├── bert_base_uncased_by_relation_heatmap.png
+│   │   ├── bert_base_uncased_das_heatmap.png
+│   │   ├── bert_base_uncased_das_vs_distance.png
+│   │   ├── comparison_das_heatmap.png
+│   │   ├── comparison_das_vs_distance.png
+│   │   ├── gpt2_best_heads.png
+│   │   ├── gpt2_by_relation_heatmap.png
+│   │   ├── gpt2_das_heatmap.png
+│   │   └── gpt2_das_vs_distance.png
+│   └── results
+│       ├── bert_base_uncased.json
+│       ├── bert_base_uncased_by_dist.csv
+│       ├── bert_base_uncased_by_rel.csv
+│       ├── bert_base_uncased_config.json
+│       ├── bert_base_uncased_das.csv
+│       ├── gpt2.json
+│       ├── gpt2_by_dist.csv
+│       ├── gpt2_by_rel.csv
+│       ├── gpt2_config.json
+│       └── gpt2_das.csv
 ├── requirements.txt
-└── README.md
+├── src
+│   ├── __pycache__
+│   │   ├── aggregation.cpython-314.pyc
+│   │   ├── alignment_engine.cpython-314.pyc
+│   │   ├── config.cpython-314.pyc
+│   │   └── data_loader.cpython-314.pyc
+│   ├── aggregation.py
+│   ├── alignment
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-314.pyc
+│   │   │   ├── alignment_utils.cpython-314.pyc
+│   │   │   ├── dependency_alignment.cpython-314.pyc
+│   │   │   ├── tokenizer_alignment.cpython-314.pyc
+│   │   │   └── wordpiece_mapping.cpython-314.pyc
+│   │   ├── alignment_utils.py
+│   │   ├── dependency_alignment.py
+│   │   ├── tokenizer_alignment.py
+│   │   └── wordpiece_mapping.py
+│   ├── alignment_engine.py
+│   ├── analysis
+│   │   ├── __pycache__
+│   │   │   ├── distance_analysis.cpython-314.pyc
+│   │   │   ├── distance_binning.cpython-314.pyc
+│   │   │   ├── head_specialization.cpython-314.pyc
+│   │   │   ├── relation_analysis.cpython-314.pyc
+│   │   │   └── statistical_tests.cpython-314.pyc
+│   │   ├── distance_analysis.py
+│   │   ├── distance_binning.py
+│   │   ├── head_specialization.py
+│   │   ├── relation_analysis.py
+│   │   └── statistical_tests.py
+│   ├── attention
+│   │   ├── __pycache__
+│   │   │   └── attention_extractor.cpython-314.pyc
+│   │   └── attention_extractor.py
+│   ├── baselines
+│   │   ├── __pycache__
+│   │   │   └── random_baseline.cpython-314.pyc
+│   │   └── random_baseline.py
+│   ├── config.py
+│   ├── data_loader.py
+│   ├── io
+│   │   ├── __pycache__
+│   │   │   └── result_writer.cpython-314.pyc
+│   │   └── result_writer.py
+│   ├── metrics
+│   │   ├── __pycache__
+│   │   │   └── dependency_metrics.cpython-314.pyc
+│   │   └── dependency_metrics.py
+│   ├── models
+│   │   ├── __pycache__
+│   │   │   ├── base_model.cpython-314.pyc
+│   │   │   ├── bert_model.cpython-314.pyc
+│   │   │   └── gpt2_model.cpython-314.pyc
+│   │   ├── base_model.py
+│   │   ├── bert_model.py
+│   │   └── gpt2_model.py
+│   ├── pipeline
+│   │   ├── __pycache__
+│   │   │   └── pipeline_runner.cpython-314.pyc
+│   │   └── pipeline_runner.py
+│   ├── preprocessing
+│   │   ├── __pycache__
+│   │   │   ├── sentence_filter.cpython-314.pyc
+│   │   │   └── ud_parser.cpython-314.pyc
+│   │   ├── sentence_filter.py
+│   │   └── ud_parser.py
+│   └── visualization
+│       ├── __init__.py
+│       ├── __pycache__
+│       │   ├── __init__.cpython-314.pyc
+│       │   ├── attention_graph.cpython-314.pyc
+│       │   ├── distance_plots.cpython-314.pyc
+│       │   └── heatmap.cpython-314.pyc
+│       ├── attention_graph.py
+│       ├── distance_plots.py
+│       └── heatmap.py
+├── test_phase1.py
+├── test_phase2.py
+├── test_phase3.py
+├── test_phase4.py
+├── test_phase5.py
+├── test_phase6.py
+└── test_phase7.py
 ```
 
 ---
