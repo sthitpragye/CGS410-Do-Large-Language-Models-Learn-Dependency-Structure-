@@ -1,0 +1,24 @@
+{
+  "experiment_name": "base",
+
+  "data": {
+    "treebank_path": "data/en_ewt-ud-train.conllu",
+    "max_sentence_length": 50,
+    "min_sentence_length": 3,
+    "filter_relations": [],
+    "max_sentences": null,
+    "sample_seed": 42
+  },
+
+  "alignment": {
+    "subword_aggregation": "mean",
+    "include_special_tokens": false
+  },
+
+  "analysis": {
+    "distance_bins": [[1,2],[3,5],[6,10],[11,9999]],
+    "target_relations": ["nsubj", "obj", "amod", "advmod", "det"],
+    "n_random_baseline_pairs": 50,
+    "alpha": 0.05
+  }
+}

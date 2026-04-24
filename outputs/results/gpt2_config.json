@@ -1,0 +1,51 @@
+{
+  "experiment_name": "gpt2",
+  "data": {
+    "treebank_path": "/Users/sthitpragye/Desktop/IITK/Academics/2nd Year/CGS410/Project/data/en_ewt-ud-train.conllu",
+    "max_sentence_length": 50,
+    "min_sentence_length": 3,
+    "filter_relations": [],
+    "max_sentences": null,
+    "sample_seed": 42
+  },
+  "model": {
+    "model_name": "gpt2",
+    "model_type": "gpt2",
+    "force_cpu": false,
+    "batch_size": 8,
+    "use_cache": false
+  },
+  "alignment": {
+    "subword_aggregation": "mean",
+    "include_special_tokens": false
+  },
+  "analysis": {
+    "distance_bins": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        11,
+        9999
+      ]
+    ],
+    "target_relations": [
+      "nsubj",
+      "obj",
+      "amod",
+      "advmod",
+      "det"
+    ],
+    "n_random_baseline_pairs": 50,
+    "alpha": 0.05
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "experiment_name": "bert_base_uncased",
+
+  "model": {
+    "model_name": "bert-base-uncased",
+    "model_type": "bert",
+    "force_cpu": false,
+    "batch_size": 16,
+    "use_cache": false 
+  }
+}

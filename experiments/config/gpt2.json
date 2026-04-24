@@ -1,0 +1,16 @@
+{
+  "experiment_name": "gpt2",
+
+  "model": {
+    "model_name": "gpt2",
+    "model_type": "gpt2",
+    "force_cpu": false,
+    "batch_size": 8,
+    "use_cache": false
+  },
+
+  "alignment": {
+    "subword_aggregation": "mean",
+    "include_special_tokens": false
+  }
+}

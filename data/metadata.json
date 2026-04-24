@@ -1,0 +1,62 @@
+{
+  "_comment": "Track every treebank file used in experiments. Update this manually when you add or change data sources.",
+
+  "treebanks": [
+    {
+      "name": "English Web Treebank (EWT)",
+      "language": "en",
+      "split": "train",
+      "file": "data/en_ewt-ud-train.conllu",
+      "source_url": "https://github.com/UniversalDependencies/UD_English-EWT",
+      "version": "2.13",
+      "num_sentences": null,
+      "num_tokens": null,
+      "notes": "Primary training treebank for English experiments."
+    },
+    {
+      "name": "English Web Treebank (EWT)",
+      "language": "en",
+      "split": "dev",
+      "file": "data/en_ewt-ud-dev.conllu",
+      "source_url": "https://github.com/UniversalDependencies/UD_English-EWT",
+      "version": "2.13",
+      "num_sentences": null,
+      "num_tokens": null,
+      "notes": "Dev split — used for intermediate evaluation."
+    },
+    {
+      "name": "English Web Treebank (EWT)",
+      "language": "en",
+      "split": "test",
+      "file": "data/en_ewt-ud-test.conllu",
+      "source_url": "https://github.com/UniversalDependencies/UD_English-EWT",
+      "version": "2.13",
+      "num_sentences": null,
+      "num_tokens": null,
+      "notes": "Test split — do not use for tuning decisions."
+    }
+  ],
+
+  "preprocessing": {
+    "max_sentence_length": 50,
+    "min_sentence_length": 3,
+    "filter_relations": [],
+    "notes": "Default filters as in base.json. Sentences with unknown heads are always removed."
+  },
+
+  "relation_types_of_interest": [
+    "nsubj",
+    "obj",
+    "iobj",
+    "amod",
+    "advmod",
+    "det",
+    "nmod",
+    "compound",
+    "conj",
+    "mark"
+  ],
+
+  "last_updated": "2025-01-01",
+  "maintained_by": "Sthit Pragye"
+}

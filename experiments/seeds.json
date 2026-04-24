@@ -1,0 +1,13 @@
+{
+  "_comment": "Fixed seeds for each experiment split. Used to ensure reproducible sentence sampling and baseline generation across runs.",
+
+  "train": 42,
+  "dev":   7,
+  "test":  13,
+
+  "ablations": {
+    "seed_a": 100,
+    "seed_b": 200,
+    "seed_c": 300
+  }
+}

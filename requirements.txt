@@ -1,0 +1,15 @@
+torch
+transformers
+numpy
+pandas
+matplotlib
+seaborn
+plotly
+tqdm
+networkx
+conllu
+pyyaml
+datasets
+scikit-learn
+scipy
+joblib
